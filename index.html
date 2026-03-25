@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mahak Dangi | Interactive 3D Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+    <canvas id="webgl"></canvas>
+    
+    <div id="labels-container"></div>
+
+    <div id="ui">
+        <div class="brand">
+            <span class="brand-first">Mahak</span>
+            <span class="brand-last">Dangi</span>
+            <div class="brand-title">AI & ML Engineer</div>
+        </div>
+        <div class="social-links">
+            <a href="https://github.com/mahakthakur?tab=repositories" target="_blank" rel="noopener noreferrer" class="social-link">GitHub</a>
+            <a href="https://www.linkedin.com/in/mahak-thakur-507635341/" target="_blank" rel="noopener noreferrer" class="social-link">LinkedIn</a>
+        </div>
+    </div>
+
+    <!-- Minimap -->
+    <div id="minimap-container">
+        <canvas id="minimap" width="150" height="150"></canvas>
+        <div class="minimap-label">MAP</div>
+    </div>
+
+    <!-- Start Screen -->
+    <div id="start-screen">
+        <div class="start-content">
+            <h1 class="mega-title">Mahak Dangi</h1>
+            <p class="sub-title">Interactive 3D Portfolio</p>
+            <p class="blink">Press <strong>ENTER</strong> to Start Engine</p>
+        </div>
+    </div>
+
+    <!-- The overlay for section content -->
+    <div id="content-overlay" class="hidden">
+        <button id="close-content">&times;</button>
+        <div id="content-body"></div>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+</body>
+</html>
