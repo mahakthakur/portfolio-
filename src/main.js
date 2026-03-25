@@ -63,13 +63,20 @@ const env = new World(scene, physicsWorld, defaultMaterial);
 const vehicle = new Vehicle(scene, physicsWorld, defaultMaterial);
 
 let isStarted = false;
-document.addEventListener('keydown', (e) => {
-    if (e.code === 'Enter' && !isStarted) {
+
+const startGame = () => {
+    if (!isStarted) {
         isStarted = true;
         document.getElementById('start-screen').classList.add('hidden');
         vehicle.enable();
     }
+};
+
+document.addEventListener('keydown', (e) => {
+    if (e.code === 'Enter') startGame();
 });
+
+document.getElementById('start-screen').addEventListener('click', startGame);
 
 // Setup Minimap
 const mapCanvas = document.getElementById('minimap');

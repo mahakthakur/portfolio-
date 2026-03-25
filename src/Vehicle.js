@@ -124,6 +124,23 @@ export class Vehicle {
 
         window.addEventListener('keydown', (e) => this.onKey(e.code, true));
         window.addEventListener('keyup', (e) => this.onKey(e.code, false));
+
+        // Mobile Controls Hooks
+        const bindTouch = (id, key) => {
+            const btn = document.getElementById(id);
+            if (!btn) return;
+            btn.addEventListener('touchstart', (e) => { e.preventDefault(); this.onKey(key, true); }, {passive: false});
+            btn.addEventListener('touchend', (e) => { e.preventDefault(); this.onKey(key, false); }, {passive: false});
+            
+            btn.addEventListener('mousedown', () => this.onKey(key, true));
+            btn.addEventListener('mouseup', () => this.onKey(key, false));
+            btn.addEventListener('mouseleave', () => this.onKey(key, false));
+        };
+
+        bindTouch('btn-up', 'ArrowUp');
+        bindTouch('btn-down', 'ArrowDown');
+        bindTouch('btn-left', 'ArrowLeft');
+        bindTouch('btn-right', 'ArrowRight');
     }
 
     onKey(code, isPressed) {

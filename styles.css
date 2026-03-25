@@ -169,12 +169,36 @@ body {
 #start-screen {
     position: fixed;
     top: 0; left: 0; width: 100vw; height: 100vh;
-    background: #09090b;
+    background: #020617;
     z-index: 50;
     display: flex;
     justify-content: center;
     align-items: center;
     transition: opacity 0.8s ease;
+    overflow: hidden;
+}
+
+.grid-bg {
+    position: absolute;
+    top: -50%; left: -50%; width: 200%; height: 200%;
+    background-color: #020617;
+    background-image: 
+        linear-gradient(rgba(44, 181, 232, 0.15) 2px, transparent 2px),
+        linear-gradient(90deg, rgba(44, 181, 232, 0.15) 2px, transparent 2px),
+        linear-gradient(rgba(248, 91, 136, 0.1) 4px, transparent 4px),
+        linear-gradient(90deg, rgba(248, 91, 136, 0.1) 4px, transparent 4px);
+    background-size: 80px 80px, 80px 80px, 320px 320px, 320px 320px;
+    background-position: center center;
+    z-index: -1;
+    transform: perspective(1000px) rotateX(60deg) translateY(-100px);
+    box-shadow: inset 0 0 150px 100px #020617;
+}
+
+.grid-bg::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(ellipse at center, transparent 10%, #020617 70%);
 }
 
 #start-screen.hidden {
@@ -184,39 +208,112 @@ body {
 
 .start-content {
     text-align: center;
+    position: relative;
+    z-index: 2;
 }
 
 .mega-title {
-    font-size: clamp(4rem, 10vw, 7rem);
+    font-size: clamp(4rem, 10vw, 8.5rem);
     font-weight: 900;
-    letter-spacing: -3px;
-    background: linear-gradient(to right, #0ea5e9, #8b5cf6, #ec4899);
+    letter-spacing: 2px;
+    background: linear-gradient(to right, #2cb5e8, #a374db, #f85b88, #2cb5e8);
+    background-size: 200% auto;
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
     margin-bottom: 0.5rem;
     text-transform: uppercase;
-    filter: drop-shadow(0 0 30px rgba(139, 92, 246, 0.3));
+    filter: drop-shadow(0 0 25px rgba(163, 116, 219, 0.5));
     line-height: 1.1;
+    animation: shine 5s linear infinite;
+}
+
+@keyframes shine {
+    to {
+        background-position: 200% center;
+    }
 }
 
 .sub-title {
-    font-size: 1.5rem;
-    color: #a1a1aa;
-    margin-bottom: 3rem;
-    letter-spacing: 4px;
+    font-size: 1.25rem;
+    color: #c9b085;
+    margin-bottom: 2rem;
+    letter-spacing: 12px;
     text-transform: uppercase;
-    font-weight: 400;
+    font-weight: 700;
+    text-shadow: 0 0 15px rgba(201, 176, 133, 0.6);
 }
 
 .blink {
-    animation: blink-animation 1.5s infinite;
-    color: #3b82f6 !important;
+    font-size: 1rem;
+    color: #5c7c99;
+    letter-spacing: 1.5px;
+    margin-bottom: 2.5rem;
+    animation: blink-animation 2s infinite;
+}
+
+.blink strong {
+    color: #2cb5e8;
+    font-weight: 700;
+}
+
+.enter-btn {
+    display: flex;
+    justify-content: center;
+    margin-top: 2rem;
+    cursor: pointer;
+}
+
+.enter-key-shape {
+    position: relative;
+    width: 80px;
+    height: 60px;
+    background: rgba(163, 116, 219, 0.05);
+    border: 3px solid #a374db;
+    border-radius: 8px;
+    border-bottom: 3px solid #a374db;
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 0 30px rgba(163, 116, 219, 0.3), inset 0 0 20px rgba(163, 116, 219, 0.3);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.enter-key-shape::after {
+    content: '';
+    position: absolute;
+    top: -30px;
+    right: -3px;
+    width: 50%;
+    height: 30px;
+    border: 3px solid #a374db;
+    border-bottom: none;
+    border-left: none;
+    border-top-right-radius: 8px;
+    border-top-left-radius: 8px;
+    background: rgba(163, 116, 219, 0.05);
+    box-shadow: inset -5px 15px 20px rgba(163, 116, 219, 0.1);
+}
+
+.enter-key-shape svg {
+    width: 36px;
+    height: 36px;
+    color: #f85b88;
+    filter: drop-shadow(0 0 10px rgba(248, 91, 136, 0.8));
+    transform: translateY(2px) translateX(-5px);
+}
+
+.enter-btn:hover .enter-key-shape {
+    transform: translateY(2px);
+    background: rgba(163, 116, 219, 0.15);
+    box-shadow: 0 0 40px rgba(163, 116, 219, 0.5), inset 0 0 30px rgba(163, 116, 219, 0.5);
 }
 
 @keyframes blink-animation {
     0%, 100% { opacity: 1; }
-    50% { opacity: 0.4; }
+    50% { opacity: 0.5; }
 }
 
 /* Content overaly when driving into a section */
@@ -278,3 +375,77 @@ body {
     margin-left: 1.5rem;
     margin-bottom: 1.5rem;
 }
+
+/* Mobile Controls */
+#mobile-controls {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    z-index: 10;
+    display: none;
+}
+
+@media (max-width: 768px), (hover: none) and (pointer: coarse) {
+    #mobile-controls {
+        display: block;
+    }
+    #ui {
+        top: 15px;
+        left: 20px;
+    }
+    .brand-first, .brand-last {
+        font-size: 1.8rem;
+    }
+    .mega-title {
+        font-size: 3rem;
+    }
+    #minimap-container {
+        width: 100px;
+        height: 100px;
+        bottom: 20px;
+        right: 20px;
+    }
+    #content-overlay {
+        width: 95%;
+        padding: 2rem;
+    }
+}
+
+.dpad {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    background: rgba(10, 10, 14, 0.6);
+    backdrop-filter: blur(8px);
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.dpad-btn {
+    position: absolute;
+    width: 46px;
+    height: 46px;
+    background: rgba(163, 116, 219, 0.2);
+    border: 1px solid #a374db;
+    border-radius: 12px;
+    color: white;
+    font-size: 1.2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    box-shadow: 0 4px 15px rgba(163, 116, 219, 0.3);
+    cursor: pointer;
+}
+.dpad-btn:active {
+    background: rgba(163, 116, 219, 0.6);
+    transform: scale(0.9);
+}
+
+.dpad-btn.up { top: 5px; left: 52px; }
+.dpad-btn.down { bottom: 5px; left: 52px; }
+.dpad-btn.left { top: 52px; left: 5px; }
+.dpad-btn.right { top: 52px; right: 5px; }
